@@ -20,6 +20,7 @@ import com.example.todoapp.data.TodoDatabase
 import com.example.todoapp.ui.TodoListScreen
 import com.example.todoapp.ui.TodoNavHost
 import com.example.todoapp.ui.components.TodoCard
+import com.example.todoapp.ui.theme.TodoAppTheme
 import com.example.todoapp.viewmodel.TodoViewModel
 import com.example.todoapp.viewmodel.TodoViewModelFactory
 
@@ -30,10 +31,12 @@ class MainActivity : ComponentActivity() {
        val todoDao = TodoDatabase.getInstance(this).todoDao()
 
         setContent {
-            val viewModel: TodoViewModel = viewModel(
-                factory = TodoViewModelFactory(todoDao)
-            )
-            TodoNavHost(viewModel)
+            TodoAppTheme {
+                val viewModel: TodoViewModel = viewModel(
+                    factory = TodoViewModelFactory(todoDao)
+                )
+                TodoNavHost(viewModel)
+            }
         }
     }
 }
